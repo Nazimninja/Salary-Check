@@ -2,8 +2,8 @@
 import Base from '../../layouts/Base.astro';
 ---
 <Base
-  title="US Salary Take-Home Pay Calculator 2025 | All 50 States | Salary Tools"
-  description="Calculate your exact US take-home pay after federal and state taxes. Supports all 50 states, married/single/HOH filing, 401k, health insurance, HSA. Updated for 2025 tax brackets."
+  title="US Salary Take-Home Pay Calculator 2026 | All 50 States | Salary Tools"
+  description="Calculate your exact US take-home pay after federal and state taxes. Supports all 50 states, married/single/HOH filing, 401k, health insurance, HSA. Updated for 2026 tax brackets."
   canonical="https://salary.socialninjas.in/salary-calculator"
   page="salary"
 >
@@ -12,10 +12,10 @@ import Base from '../../layouts/Base.astro';
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "US Take-Home Pay Calculator 2025",
+  "name": "US Take-Home Pay Calculator 2026",
   "operatingSystem": "Web",
   "applicationCategory": "FinanceApplication",
-  "description": "Calculate take-home pay after federal tax, state tax, Social Security, Medicare, 401k, and health insurance for all 50 US states. Updated 2025 tax brackets.",
+  "description": "Calculate take-home pay after federal tax, state tax, Social Security, Medicare, 401k, and health insurance for all 50 US states. Updated 2026 tax brackets.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "url": "https://salary.socialninjas.in/salary-calculator",
   "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "1847" }
@@ -36,9 +36,9 @@ import Base from '../../layouts/Base.astro';
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "How much tax is taken out of my paycheck?", "acceptedAnswer": { "@type": "Answer", "text": "Federal income tax (10-37%), Social Security (6.2% up to $176,100), Medicare (1.45%), and state income tax (0-13.3%). Total deductions typically 20-35% of gross pay." } },
-    { "@type": "Question", "name": "What states have no income tax in 2025?", "acceptedAnswer": { "@type": "Answer", "text": "9 states: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming." } },
-    { "@type": "Question", "name": "What are the 2025 federal tax brackets?", "acceptedAnswer": { "@type": "Answer", "text": "Single filer: 10% up to $11,925 · 12% $11,925-$48,475 · 22% $48,475-$103,350 · 24% $103,350-$197,300 · 32% $197,300-$250,525 · 35% $250,525-$626,350 · 37% above $626,350. Standard deduction $15,750 single / $31,500 married." } },
+    { "@type": "Question", "name": "How much tax is taken out of my paycheck?", "acceptedAnswer": { "@type": "Answer", "text": "Federal income tax (10-37%), Social Security (6.2% up to $184,500), Medicare (1.45%), and state income tax (0-13.3%). Total deductions typically 20-35% of gross pay." } },
+    { "@type": "Question", "name": "What states have no income tax in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "9 states: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming." } },
+    { "@type": "Question", "name": "What are the 2026 federal tax brackets?", "acceptedAnswer": { "@type": "Answer", "text": "Single filer: 10% up to $12,400 · 12% $12,400-$50,400 · 22% $50,400-$105,700 · 24% $105,700-$201,775 · 32% $201,775-$256,225 · 35% $256,225-$640,600 · 37% above $640,600. Standard deduction $16,100 single / $32,200 married." } },
     { "@type": "Question", "name": "How does 401k reduce my taxes?", "acceptedAnswer": { "@type": "Answer", "text": "Traditional 401k contributions are pre-tax and reduce your taxable income dollar for dollar. Contributing $6,000 in the 22% bracket saves $1,320 in federal taxes alone." } }
   ]
 }
@@ -48,14 +48,14 @@ import Base from '../../layouts/Base.astro';
 <div class="hero">
   <div class="hero-chip">
     <span class="hero-chip-dot"></span>
-    2025 Tax Brackets · All 50 States · Updated June 2025
+    2026 Tax Brackets · All 50 States · Updated December 2026
   </div>
   <h1>Your exact <strong>take-home pay</strong><br>after all taxes</h1>
   <p class="hero-sub">Federal tax, state tax, Social Security, Medicare, 401k, health insurance — see exactly what lands in your bank account every paycheck.</p>
   <div class="hero-stats">
     <div class="hstat"><div class="hstat-n">50</div><div class="hstat-l">States</div></div>
     <div class="hstat"><div class="hstat-n">401k</div><div class="hstat-l">Pre-tax deductions</div></div>
-    <div class="hstat"><div class="hstat-n">2025</div><div class="hstat-l">IRS brackets</div></div>
+    <div class="hstat"><div class="hstat-n">2026</div><div class="hstat-l">IRS brackets</div></div>
     <div class="hstat"><div class="hstat-n">Free</div><div class="hstat-l">No sign up</div></div>
   </div>
 </div>
@@ -96,7 +96,7 @@ import Base from '../../layouts/Base.astro';
         </div>
         <div>
           <div class="ch-title">Your salary details</div>
-          <div class="ch-sub">2025 IRS tax tables</div>
+          <div class="ch-sub">2026 IRS tax tables</div>
         </div>
       </div>
 
@@ -216,14 +216,14 @@ import Base from '../../layouts/Base.astro';
               <input type="number" id="k401" placeholder="6" min="0" oninput="calc()" />
             </div>
           </div>
-          <div class="hint">2025 limit: $23,500/yr · $31,000 if age 50+ · $34,750 if age 60-63</div>
+          <div class="hint">2026 limit: $24,500/yr · $32,500 if age 50+ · $35,750 if age 60-63</div>
         </div>
         <div class="field">
           <label class="lbl">Traditional IRA contribution <span class="opt">(annual)</span></label>
           <div class="pfx"><span>$</span>
             <input type="number" id="ira" placeholder="0" min="0" max="7000" oninput="calc()" />
           </div>
-          <div class="hint">2025 limit: $7,000/yr ($8,000 if age 50+) — if income eligible</div>
+          <div class="hint">2026 limit: $7,500/yr ($8,600 if age 50+) — if income eligible</div>
         </div>
         <div class="field">
           <label class="lbl">Health insurance premium <span class="opt">(annual employee share)</span></label>
@@ -237,7 +237,7 @@ import Base from '../../layouts/Base.astro';
           <div class="pfx"><span>$</span>
             <input type="number" id="hsa" placeholder="0" min="0" oninput="calc()" />
           </div>
-          <div class="hint">2025 limit: $4,300 (self-only) · $8,550 (family) — triple tax advantage</div>
+          <div class="hint">2026 limit: $4,400 (self-only) · $8,750 (family) — triple tax advantage</div>
         </div>
         <div class="field">
           <label class="lbl">Dependent care FSA <span class="opt">(annual)</span></label>
@@ -336,32 +336,32 @@ import Base from '../../layouts/Base.astro';
   </div>
 </section>
 
-<!-- 2025 TAX REFERENCE -->
+<!-- 2026 TAX REFERENCE -->
 <section style="padding:1rem 0 2rem;">
   <div class="container" style="max-width:760px;">
-    <div class="sec-label" style="text-align:left;margin-bottom:6px;">2025 Tax Reference</div>
+    <div class="sec-label" style="text-align:left;margin-bottom:6px;">2026 Tax Reference</div>
     <div class="sec-title" style="text-align:left;font-size:clamp(18px,2.5vw,24px);margin-bottom:1.25rem;">Federal income tax brackets</div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
       <div>
         <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Single</div>
         <div class="breakdown">
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">Up to $11,925</span><span class="brow-val">10%</span></div>
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$11,925–$48,475</span><span class="brow-val">12%</span></div>
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$48,475–$103,350</span><span class="brow-val">22%</span></div>
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$103,350–$197,300</span><span class="brow-val">24%</span></div>
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$197,300–$626,350</span><span class="brow-val">32–35%</span></div>
-          <div class="brow total" style="font-size:12px;"><span class="brow-lbl">Std deduction</span><span class="brow-val">$15,000</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">Up to $12,400</span><span class="brow-val">10%</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$12,400–$50,400</span><span class="brow-val">12%</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$50,400–$105,700</span><span class="brow-val">22%</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$105,700–$201,775</span><span class="brow-val">24%</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$201,775–$640,600</span><span class="brow-val">32–35%</span></div>
+          <div class="brow total" style="font-size:12px;"><span class="brow-lbl">Std deduction</span><span class="brow-val">$16,100</span></div>
         </div>
       </div>
       <div>
         <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Married/Joint</div>
         <div class="breakdown">
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">Up to $23,850</span><span class="brow-val">10%</span></div>
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$23,850–$96,950</span><span class="brow-val">12%</span></div>
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$96,950–$206,700</span><span class="brow-val">22%</span></div>
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$206,700–$394,600</span><span class="brow-val">24%</span></div>
-          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$394,600–$751,600</span><span class="brow-val">32–35%</span></div>
-          <div class="brow total" style="font-size:12px;"><span class="brow-lbl">Std deduction</span><span class="brow-val">$30,000</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">Up to $24,800</span><span class="brow-val">10%</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$24,800–$100,800</span><span class="brow-val">12%</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$100,800–$211,400</span><span class="brow-val">22%</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$211,400–$403,550</span><span class="brow-val">24%</span></div>
+          <div class="brow" style="font-size:12px;"><span class="brow-lbl">$403,550–$768,700</span><span class="brow-val">32–35%</span></div>
+          <div class="brow total" style="font-size:12px;"><span class="brow-lbl">Std deduction</span><span class="brow-val">$32,200</span></div>
         </div>
       </div>
       <div>
@@ -384,12 +384,12 @@ import Base from '../../layouts/Base.astro';
   <div class="container" style="max-width:720px;">
     <div class="sec-label" style="text-align:left;margin-bottom:6px;">FAQ</div>
     <div class="sec-title" style="text-align:left;margin-bottom:1.5rem;font-size:clamp(20px,3vw,26px);">Common questions</div>
-    <div class="faq-item" onclick="faq(this)"><div class="faq-q">How much tax is taken out of my paycheck in 2025?<span class="faq-icon">+</span></div><div class="faq-a">Federal income tax uses progressive brackets from 10% to 37%. Plus 6.2% Social Security (up to $176,100 wage cap), 1.45% Medicare, and state income tax (0–13.3% depending on state). Standard deduction is $15,750 for single filers in 2025, reducing your taxable income before brackets apply.</div></div>
-    <div class="faq-item" onclick="faq(this)"><div class="faq-q">What states have no income tax in 2025?<span class="faq-icon">+</span></div><div class="faq-a">9 states: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming. Living in a no-tax state vs California on a $100,000 salary saves roughly $6,000–$9,000/year.</div></div>
-    <div class="faq-item" onclick="faq(this)"><div class="faq-q">How does contributing to a 401k reduce my taxes?<span class="faq-icon">+</span></div><div class="faq-a">Traditional 401k contributions are pre-tax and reduce your federal and state taxable income dollar for dollar. Contributing $6,000 in the 22% bracket saves $1,320 in federal taxes. The 2025 employee limit is $23,500 ($31,000 if age 50+, $34,750 if age 60-63).</div></div>
-    <div class="faq-item" onclick="faq(this)"><div class="faq-q">What is FICA tax and how much is it?<span class="faq-icon">+</span></div><div class="faq-a">FICA funds Social Security (6.2% on wages up to $176,100) and Medicare (1.45% on all wages, plus 0.9% on income over $200,000 for single filers). Your employer matches the 7.65% — so the total FICA contribution is 15.3% of your wages.</div></div>
-    <div class="faq-item" onclick="faq(this)"><div class="faq-q">What is the standard deduction in 2025?<span class="faq-icon">+</span></div><div class="faq-a">$15,750 for single filers, $31,500 for married filing jointly, $23,625 for head of household. This is automatically applied and reduces your taxable income before tax brackets are calculated. Most workers take the standard deduction rather than itemizing.</div></div>
-    <div class="faq-item" onclick="faq(this)"><div class="faq-q">How accurate is this calculator?<span class="faq-icon">+</span></div><div class="faq-a">Very accurate for most W-2 employees with standard deductions. We use 2025 IRS tax brackets, current FICA rates, and state income tax rates. However, calculations may differ from your actual paycheck if you have complex deductions, multiple jobs, investment income, or self-employment income. Always consult a CPA for specific tax advice.</div></div>
+    <div class="faq-item" onclick="faq(this)"><div class="faq-q">How much tax is taken out of my paycheck in 2026?<span class="faq-icon">+</span></div><div class="faq-a">Federal income tax uses progressive brackets from 10% to 37%. Plus 6.2% Social Security (up to $184,500 wage cap), 1.45% Medicare, and state income tax (0–13.3% depending on state). Standard deduction is $16,100 for single filers in 2026, reducing your taxable income before brackets apply.</div></div>
+    <div class="faq-item" onclick="faq(this)"><div class="faq-q">What states have no income tax in 2026?<span class="faq-icon">+</span></div><div class="faq-a">9 states: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming. Living in a no-tax state vs California on a $100,000 salary saves roughly $6,000–$9,000/year.</div></div>
+    <div class="faq-item" onclick="faq(this)"><div class="faq-q">How does contributing to a 401k reduce my taxes?<span class="faq-icon">+</span></div><div class="faq-a">Traditional 401k contributions are pre-tax and reduce your federal and state taxable income dollar for dollar. Contributing $6,000 in the 22% bracket saves $1,320 in federal taxes. The 2026 employee limit is $24,500 ($32,500 if age 50+, $35,750 if age 60-63).</div></div>
+    <div class="faq-item" onclick="faq(this)"><div class="faq-q">What is FICA tax and how much is it?<span class="faq-icon">+</span></div><div class="faq-a">FICA funds Social Security (6.2% on wages up to $184,500) and Medicare (1.45% on all wages, plus 0.9% on income over $200,000 for single filers). Your employer matches the 7.65% — so the total FICA contribution is 15.3% of your wages.</div></div>
+    <div class="faq-item" onclick="faq(this)"><div class="faq-q">What is the standard deduction in 2026?<span class="faq-icon">+</span></div><div class="faq-a">$16,100 for single filers, $32,200 for married filing jointly, $24,150 for head of household. This is automatically applied and reduces your taxable income before tax brackets are calculated. Most workers take the standard deduction rather than itemizing.</div></div>
+    <div class="faq-item" onclick="faq(this)"><div class="faq-q">How accurate is this calculator?<span class="faq-icon">+</span></div><div class="faq-a">Very accurate for most W-2 employees with standard deductions. We use 2026 IRS tax brackets, current FICA rates, and state income tax rates. However, calculations may differ from your actual paycheck if you have complex deductions, multiple jobs, investment income, or self-employment income. Always consult a CPA for specific tax advice.</div></div>
   </div>
 </section>
 
@@ -425,14 +425,14 @@ function toggleK401() {
 
 function fmt(n) { return '$' + Math.round(Math.abs(n)).toLocaleString('en-US'); }
 
-// 2025 Federal brackets
+// 2026 Federal brackets
 function calcFederal(taxable, filing) {
-  const std = { single: 15750, married: 31500, hoh: 23625 };
+  const std = { single: 16100, married: 32200, hoh: 24150 };
   taxable = Math.max(0, taxable - std[filing]);
   const brackets = {
-    single:  [[11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[Infinity,0.37]],
-    married: [[23850,0.10],[96950,0.12],[206700,0.22],[394600,0.24],[501050,0.32],[751600,0.35],[Infinity,0.37]],
-    hoh:     [[17000,0.10],[64850,0.12],[103350,0.22],[197300,0.24],[250500,0.32],[626350,0.35],[Infinity,0.37]]
+    single:  [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]],
+    married: [[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]],
+    hoh:     [[17700,0.10],[67450,0.12],[105700,0.22],[201750,0.24],[256200,0.32],[640600,0.35],[Infinity,0.37]]
   };
   let tax = 0, prev = 0;
   for (const [lim, rate] of brackets[filing]) {
@@ -445,7 +445,7 @@ function calcFederal(taxable, filing) {
 
 // State tax — proper progressive for key states, flat for others
 function calcState(taxable, stateCode, filing) {
-  // State standard deductions for 2025
+  // State standard deductions (approximate, recent published values)
   const stateStd = {
     CA: { single: 5706, married: 11412, hoh: 11412 },
     NY: { single: 8000, married: 16050, hoh: 11200 },
@@ -534,7 +534,7 @@ function calc(shouldScroll = false) {
 
   const k401type = document.getElementById('k401type').value;
   const k401raw = parseFloat(document.getElementById('k401').value) || 0;
-  const k401 = Math.min(k401type === 'pct' ? totalGross * (k401raw/100) : k401raw, 23500);
+  const k401 = Math.min(k401type === 'pct' ? totalGross * (k401raw/100) : k401raw, 24500);
   const ira = Math.min(parseFloat(document.getElementById('ira').value) || 0, 7000);
   const health = parseFloat(document.getElementById('health').value) || 0;
   const hsa = parseFloat(document.getElementById('hsa').value) || 0;
@@ -544,14 +544,14 @@ function calc(shouldScroll = false) {
   const federalTaxable = Math.max(0, totalGross - preTax - ira);
   const stateTaxable = Math.max(0, totalGross - preTax - ira);
 
-  const std = { single: 15750, married: 31500, hoh: 23625 };
+  const std = { single: 16100, married: 32200, hoh: 24150 };
   const fedTaxableAfterStd = Math.max(0, federalTaxable - std[filing]);
 
   const fedTax = calcFederal(federalTaxable, filing);
   
   // Section 125 deductions (health, HSA, Dependent care FSA) are exempt from FICA
   const ficaTaxable = Math.max(0, totalGross - health - hsa - dcfsa);
-  const ssTax = Math.min(ficaTaxable, 176100) * 0.062;
+  const ssTax = Math.min(ficaTaxable, 184500) * 0.062;
   const medTax = ficaTaxable * 0.0145;
   const medThreshold = filing === 'married' ? 250000 : 200000;
   const addMed = ficaTaxable > medThreshold ? (ficaTaxable - medThreshold) * 0.009 : 0;
@@ -654,7 +654,7 @@ function calc(shouldScroll = false) {
 }
 
 function getMarginalRate(taxable, filing) {
-  const b = { single:[[11925,10],[48475,12],[103350,22],[197300,24],[250525,32],[626350,35],[Infinity,37]], married:[[23850,10],[96950,12],[206700,22],[394600,24],[501050,32],[751600,35],[Infinity,37]], hoh:[[17000,10],[64850,12],[103350,22],[197300,24],[250500,32],[626350,35],[Infinity,37]] };
+  const b = { single:[[12400,10],[50400,12],[105700,22],[201775,24],[256225,32],[640600,35],[Infinity,37]], married:[[24800,10],[100800,12],[211400,22],[403550,24],[512450,32],[768700,35],[Infinity,37]], hoh:[[17700,10],[67450,12],[105700,22],[201750,24],[256200,32],[640600,35],[Infinity,37]] };
   for (const [lim,rate] of b[filing]) { if (taxable <= lim) return rate; }
   return 37;
 }
