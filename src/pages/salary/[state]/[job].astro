@@ -1,231 +1,147 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { states, jobs, breakdown, salaryFor, TAX_YEAR } from '../../../data/stateJobs';
 
 export function getStaticPaths() {
-  const states = [
-    { name: 'Alabama', code: 'al', taxRate: 0.05 },
-    { name: 'Alaska', code: 'ak', taxRate: 0.00 },
-    { name: 'Arizona', code: 'az', taxRate: 0.025 },
-    { name: 'Arkansas', code: 'ar', taxRate: 0.044 },
-    { name: 'California', code: 'ca', taxRate: 0.093 },
-    { name: 'Colorado', code: 'co', taxRate: 0.044 },
-    { name: 'Connecticut', code: 'ct', taxRate: 0.065 },
-    { name: 'Delaware', code: 'de', taxRate: 0.066 },
-    { name: 'Florida', code: 'fl', taxRate: 0.00 },
-    { name: 'Georgia', code: 'ga', taxRate: 0.055 },
-    { name: 'Hawaii', code: 'hi', taxRate: 0.08 },
-    { name: 'Idaho', code: 'id', taxRate: 0.058 },
-    { name: 'Illinois', code: 'il', taxRate: 0.0495 },
-    { name: 'Indiana', code: 'in', taxRate: 0.0323 },
-    { name: 'Iowa', code: 'ia', taxRate: 0.06 },
-    { name: 'Kansas', code: 'ks', taxRate: 0.057 },
-    { name: 'Kentucky', code: 'ky', taxRate: 0.045 },
-    { name: 'Louisiana', code: 'la', taxRate: 0.0425 },
-    { name: 'Maine', code: 'me', taxRate: 0.075 },
-    { name: 'Maryland', code: 'md', taxRate: 0.0575 },
-    { name: 'Massachusetts', code: 'ma', taxRate: 0.05 },
-    { name: 'Michigan', code: 'mi', taxRate: 0.0425 },
-    { name: 'Minnesota', code: 'mn', taxRate: 0.0985 },
-    { name: 'Mississippi', code: 'ms', taxRate: 0.05 },
-    { name: 'Missouri', code: 'mo', taxRate: 0.054 },
-    { name: 'Montana', code: 'mt', taxRate: 0.069 },
-    { name: 'Nebraska', code: 'ne', taxRate: 0.0664 },
-    { name: 'Nevada', code: 'nv', taxRate: 0.00 },
-    { name: 'New Hampshire', code: 'nh', taxRate: 0.00 },
-    { name: 'New Jersey', code: 'nj', taxRate: 0.0637 },
-    { name: 'New Mexico', code: 'nm', taxRate: 0.049 },
-    { name: 'New York', code: 'ny', taxRate: 0.0685 },
-    { name: 'North Carolina', code: 'nc', taxRate: 0.0499 },
-    { name: 'North Dakota', code: 'nd', taxRate: 0.0290 },
-    { name: 'Ohio', code: 'oh', taxRate: 0.0399 },
-    { name: 'Oklahoma', code: 'ok', taxRate: 0.0475 },
-    { name: 'Oregon', code: 'or', taxRate: 0.099 },
-    { name: 'Pennsylvania', code: 'pa', taxRate: 0.0307 },
-    { name: 'Rhode Island', code: 'ri', taxRate: 0.0599 },
-    { name: 'South Carolina', code: 'sc', taxRate: 0.065 },
-    { name: 'South Dakota', code: 'sd', taxRate: 0.00 },
-    { name: 'Tennessee', code: 'tn', taxRate: 0.00 },
-    { name: 'Texas', code: 'tx', taxRate: 0.00 },
-    { name: 'Utah', code: 'ut', taxRate: 0.0485 },
-    { name: 'Vermont', code: 'vt', taxRate: 0.0875 },
-    { name: 'Virginia', code: 'va', taxRate: 0.0575 },
-    { name: 'Washington', code: 'wa', taxRate: 0.00 },
-    { name: 'West Virginia', code: 'wv', taxRate: 0.065 },
-    { name: 'Wisconsin', code: 'wi', taxRate: 0.0765 },
-    { name: 'Wyoming', code: 'wy', taxRate: 0.00 },
-  ];
-
-
-  const jobs = [
-    { title: 'Software Engineer', slug: 'software-engineer', avgBase: 125000 },
-    { title: 'Registered Nurse', slug: 'registered-nurse', avgBase: 88000 },
-    { title: 'Project Manager', slug: 'project-manager', avgBase: 95000 },
-    { title: 'Data Analyst', slug: 'data-analyst', avgBase: 82000 },
-    { title: 'Accountant', slug: 'accountant', avgBase: 76000 },
-    { title: 'Marketing Manager', slug: 'marketing-manager', avgBase: 105000 },
-    { title: 'Product Manager', slug: 'product-manager', avgBase: 135000 },
-    { title: 'Graphic Designer', slug: 'graphic-designer', avgBase: 65000 },
-    { title: 'UX Designer', slug: 'ux-designer', avgBase: 110000 },
-    { title: 'DevOps Engineer', slug: 'devops-engineer', avgBase: 130000 },
-    { title: 'Data Scientist', slug: 'data-scientist', avgBase: 140000 },
-    { title: 'Sales Manager', slug: 'sales-manager', avgBase: 98000 },
-    { title: 'HR Manager', slug: 'hr-manager', avgBase: 85000 },
-    { title: 'Financial Analyst', slug: 'financial-analyst', avgBase: 90000 },
-    { title: 'Business Analyst', slug: 'business-analyst', avgBase: 88000 },
-    { title: 'Mechanical Engineer', slug: 'mechanical-engineer', avgBase: 95000 },
-    { title: 'Electrical Engineer', slug: 'electrical-engineer', avgBase: 100000 },
-    { title: 'Civil Engineer', slug: 'civil-engineer', avgBase: 88000 },
-    { title: 'Physician Assistant', slug: 'physician-assistant', avgBase: 118000 },
-    { title: 'Physical Therapist', slug: 'physical-therapist', avgBase: 95000 },
-    { title: 'Teacher', slug: 'teacher', avgBase: 58000 },
-    { title: 'Lawyer', slug: 'lawyer', avgBase: 145000 },
-    { title: 'Pharmacist', slug: 'pharmacist', avgBase: 128000 },
-    { title: 'Social Worker', slug: 'social-worker', avgBase: 55000 },
-    { title: 'Operations Manager', slug: 'operations-manager', avgBase: 100000 },
-    { title: 'Supply Chain Manager', slug: 'supply-chain-manager', avgBase: 98000 },
-    { title: 'Cybersecurity Analyst', slug: 'cybersecurity-analyst', avgBase: 112000 },
-    { title: 'Cloud Architect', slug: 'cloud-architect', avgBase: 155000 },
-    { title: 'Dental Hygienist', slug: 'dental-hygienist', avgBase: 78000 },
-    { title: 'Real Estate Agent', slug: 'real-estate-agent', avgBase: 72000 },
-  ];
-
-
   const paths = [];
-
-  for (const st of states) {
-    for (const j of jobs) {
-      const gross = j.avgBase;
-      const fedTax = Math.round(gross * 0.16);
-      const stateTax = Math.round(gross * st.taxRate);
-      const fica = Math.round(gross * 0.0765);
-      const net = gross - fedTax - stateTax - fica;
-      const monthlyNet = Math.round(net / 12);
-      const biweeklyNet = Math.round(net / 26);
-
-      paths.push({
-        params: { state: st.code, job: j.slug },
-        props: {
-          stateName: st.name,
-          jobTitle: j.title,
-          gross,
-          fedTax,
-          stateTax,
-          fica,
-          net,
-          monthlyNet,
-          biweeklyNet
-        }
-      });
+  for (const job of jobs) {
+    // Rank every state for this job by take-home pay
+    const ranked = states
+      .map(st => ({ st, b: breakdown(salaryFor(job, st), st) }))
+      .sort((a, b) => b.b.net - a.b.net);
+    for (const st of states) {
+      paths.push({ params: { state: st.code, job: job.slug }, props: { stCode: st.code, jobSlug: job.slug, rank: ranked.findIndex(r => r.st.code === st.code) + 1 } });
     }
   }
-
   return paths;
 }
 
-const { stateName, jobTitle, gross, fedTax, stateTax, fica, net, monthlyNet, biweeklyNet } = Astro.props;
-const pageTitle = `${jobTitle} Salary in ${stateName} 2025 (Take-Home Pay Calculator)`;
-const pageDesc = `Average ${jobTitle} salary in ${stateName} is $${gross.toLocaleString()}/yr. Take-home pay after taxes is $${net.toLocaleString()}/yr ($${monthlyNet.toLocaleString()}/mo, $${biweeklyNet.toLocaleString()} biweekly).`;
+const { stCode, jobSlug, rank } = Astro.props;
+const st = states.find(s => s.code === stCode)!;
+const job = jobs.find(j => j.slug === jobSlug)!;
+const fmt = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+const fmtHr = (n: number) => '$' + n.toFixed(2);
+const pct =(n: number) => (n * 100).toFixed(1) + '%';
+
+const gross = salaryFor(job, st);
+const b = breakdown(gross, st);
+const hourly = gross / 2080;
+const monthlyNet = b.net / 12;
+const biweeklyNet = b.net / 26;
+const national = job.avgBase;
+const diffPct = (gross - national) / national;
+
+const neighborRows = st.neighbors
+  .map(code => states.find(s => s.code === code)!)
+  .map(n => { const g = salaryFor(job, n); return { n, g, net: breakdown(g, n).net }; });
+
+const others = jobs.filter(j => j.slug !== job.slug);
+const related = [...others.filter(j => j.group === job.group), ...others.filter(j => j.group !== job.group)]
+  .slice(0, 6)
+  .map(j => ({ j, g: salaryFor(j, st) }));
+
+const taxSentence = st.taxRate === 0
+  ? `${st.name} has no state income tax on wages, so a ${job.title} here keeps more of each paycheck than in most states.`
+  : `${st.name} income tax is estimated at about ${pct(st.taxRate)} on wages above the standard deduction, or roughly ${fmt(b.stateTax)} a year at this salary.`;
+const payVsNational = Math.abs(diffPct) < 0.01
+  ? `in line with the national average of ${fmt(national)}`
+  : `${pct(Math.abs(diffPct))} ${diffPct > 0 ? 'above' : 'below'} the national average of ${fmt(national)}`;
+
+const pageTitle = `${job.title} Salary in ${st.name} (${TAX_YEAR}): Take-Home Pay After Taxes`;
+const pageDesc = `A ${job.title} in ${st.name} earns about ${fmt(gross)}/yr (${fmtHr(hourly)}/hr). After ${TAX_YEAR} taxes that's ${fmt(b.net)}/yr, ${fmt(monthlyNet)}/mo. Ranked #${rank} of 50 states for take-home pay.`;
+const canonical = `https://salary.socialninjas.in/salary/${st.code}/${job.slug}/`;
 ---
 
-<Base title={pageTitle} description={pageDesc} canonical={`https://salary.socialninjas.in/salary/${Astro.params.state}/${Astro.params.job}`}>
+<Base title={pageTitle} description={pageDesc} canonical={canonical}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": `${jobTitle} Salary in ${stateName}`,
-    "operatingSystem": "Web",
-    "applicationCategory": "FinanceApplication",
-    "description": pageDesc,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Salaries by State", "item": "https://salary.socialninjas.in/salary/" },
+      { "@type": "ListItem", "position": 2, "name": st.name, "item": `https://salary.socialninjas.in/salary/${st.code}/` },
+      { "@type": "ListItem", "position": 3, "name": job.title, "item": canonical }
+    ]
   })} />
-
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {
-        "@type": "Question",
-        "name": `What is the average ${jobTitle} salary in ${stateName}?`,
-        "acceptedAnswer": { "@type": "Answer", "text": `The average base salary for a ${jobTitle} in ${stateName} is approximately $${gross.toLocaleString()} per year before taxes.` }
-      },
-      {
-        "@type": "Question",
-        "name": `What is the take-home pay for a ${jobTitle} in ${stateName}?`,
-        "acceptedAnswer": { "@type": "Answer", "text": `After federal taxes ($${fedTax.toLocaleString()}), ${stateName} state taxes ($${stateTax.toLocaleString()}), and FICA ($${fica.toLocaleString()}), estimated net take-home pay is $${net.toLocaleString()} per year ($${monthlyNet.toLocaleString()} per month).` }
-      }
+      { "@type": "Question", "name": `How much does a ${job.title} make in ${st.name}?`,
+        "acceptedAnswer": { "@type": "Answer", "text": `An estimated ${fmt(gross)} per year, or about ${fmtHr(hourly)} per hour for full-time work. That is ${payVsNational}.` } },
+      { "@type": "Question", "name": `What is a ${job.title}'s take-home pay in ${st.name}?`,
+        "acceptedAnswer": { "@type": "Answer", "text": `About ${fmt(b.net)} per year after federal tax (${fmt(b.fedTax)}), ${st.name} state tax (${fmt(b.stateTax)}) and FICA (${fmt(b.fica)}), for a single filer taking the standard deduction. That is ${fmt(monthlyNet)} per month or ${fmt(biweeklyNet)} every two weeks.` } },
+      { "@type": "Question", "name": `Is ${st.name} a good state for a ${job.title}'s take-home pay?`,
+        "acceptedAnswer": { "@type": "Answer", "text": `${st.name} ranks #${rank} of 50 states for ${job.title} take-home pay in our estimates. ${taxSentence}` } }
     ]
   })} />
 
   <div class="container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+    <nav style="font-size:13px;color:#64748b;margin-bottom:16px;">
+      <a href="/salary/" style="color:#1F4B99;">Salaries by State</a> › <a href={`/salary/${st.code}/`} style="color:#1F4B99;">{st.name}</a> › {job.title}
+    </nav>
     <div style="text-align: center; margin-bottom: 32px;">
       <span style="display:inline-block; padding: 4px 14px; background: rgba(31,75,153,0.08); color: #1F4B99; border-radius: 20px; font-weight: 600; font-size: 13px; margin-bottom: 12px;">
-        {stateName} Salary Insights · 2025
+        {st.name} Salary Insights · {TAX_YEAR}
       </span>
       <h1 style="font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: #141414; line-height: 1.15; margin-bottom: 12px;">
-        {jobTitle} Salary in {stateName}
+        {job.title} Salary in {st.name}
       </h1>
-      <p style="font-size: 16px; color: #64748b; max-width: 620px; margin: 0 auto;">
-        Average gross salary for a {jobTitle} in {stateName} is <strong>${gross.toLocaleString()}</strong> per year. See exact take-home pay after federal and state taxes.
+      <p style="font-size: 16px; color: #64748b; max-width: 640px; margin: 0 auto;">
+        A {job.title} in {st.name} earns an estimated <strong>{fmt(gross)}</strong> a year ({fmtHr(hourly)}/hour), {payVsNational}. After {TAX_YEAR} taxes, take-home pay is about <strong>{fmt(b.net)}</strong>.
       </p>
     </div>
 
-    <!-- SUMMARY CARDS -->
     <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 32px;">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; text-align: center;">
-        <div style="padding: 16px; background: #f8fafc; border-radius: 14px;">
-          <div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 4px;">Gross Salary</div>
-          <div style="font-size: 26px; font-weight: 800; color: #1F4B99;">${gross.toLocaleString()}</div>
-        </div>
-        <div style="padding: 16px; background: #f8fafc; border-radius: 14px;">
-          <div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 4px;">Net Take-Home</div>
-          <div style="font-size: 26px; font-weight: 800; color: #16a34a;">${net.toLocaleString()}</div>
-        </div>
-        <div style="padding: 16px; background: #f8fafc; border-radius: 14px;">
-          <div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 4px;">Monthly Net</div>
-          <div style="font-size: 26px; font-weight: 800; color: #0f172a;">${monthlyNet.toLocaleString()}</div>
-        </div>
-        <div style="padding: 16px; background: #f8fafc; border-radius: 14px;">
-          <div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 4px;">Biweekly Net</div>
-          <div style="font-size: 26px; font-weight: 800; color: #16a34a;">${biweeklyNet.toLocaleString()}</div>
-        </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; text-align: center;">
+        <div style="padding: 16px; background: #f8fafc; border-radius: 14px;"><div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 4px;">Gross Salary</div><div style="font-size: 24px; font-weight: 800; color: #1F4B99;">{fmt(gross)}</div></div>
+        <div style="padding: 16px; background: #f8fafc; border-radius: 14px;"><div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 4px;">Hourly Equivalent</div><div style="font-size: 24px; font-weight: 800; color: #0f172a;">{fmtHr(hourly)}</div></div>
+        <div style="padding: 16px; background: #f8fafc; border-radius: 14px;"><div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 4px;">Net Take-Home</div><div style="font-size: 24px; font-weight: 800; color: #16a34a;">{fmt(b.net)}</div></div>
+        <div style="padding: 16px; background: #f8fafc; border-radius: 14px;"><div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 4px;">Monthly Net</div><div style="font-size: 24px; font-weight: 800; color: #0f172a;">{fmt(monthlyNet)}</div></div>
+        <div style="padding: 16px; background: #f8fafc; border-radius: 14px;"><div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 4px;">Rank (Take-Home)</div><div style="font-size: 24px; font-weight: 800; color: #1F4B99;">#{rank} of 50</div></div>
       </div>
     </div>
 
-    <!-- TAX DEDUCTION BREAKDOWN -->
     <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; margin-bottom: 32px;">
-      <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 20px;">
-        {stateName} Tax Deductions Breakdown
-      </h2>
+      <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">{st.name} Tax Breakdown for a {job.title}</h2>
+      <p style="font-size:15px;color:#475569;margin-bottom:18px;">{taxSentence} At {fmt(gross)}, the top federal bracket is {Math.round(b.marginal * 100)}% and the overall effective tax rate is {pct(b.effective)}.</p>
       <div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px;">
-        <div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
-          <span>Gross Annual Salary</span>
-          <span style="font-weight: 700;">${gross.toLocaleString()}</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
-          <span>Federal Income Tax</span>
-          <span style="color: #dc2626; font-weight: 600;">-${fedTax.toLocaleString()}</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
-          <span>{stateName} State Tax</span>
-          <span style="color: #dc2626; font-weight: 600;">-${stateTax.toLocaleString()}</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
-          <span>FICA (Social Security & Medicare)</span>
-          <span style="color: #dc2626; font-weight: 600;">-${fica.toLocaleString()}</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; padding-top: 6px; font-size: 17px; font-weight: 800;">
-          <span style="color: #1F4B99;">Total Take-Home Pay</span>
-          <span style="color: #16a34a;">${net.toLocaleString()}</span>
-        </div>
+        <div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;"><span>Gross Annual Salary</span><span style="font-weight: 700;">{fmt(gross)}</span></div>
+        <div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;"><span>Federal Income Tax ({TAX_YEAR} brackets)</span><span style="color: #dc2626; font-weight: 600;">-{fmt(b.fedTax)}</span></div>
+        <div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;"><span>{st.name} State Tax</span><span style="color: #dc2626; font-weight: 600;">-{fmt(b.stateTax)}</span></div>
+        <div style="display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;"><span>FICA (Social Security & Medicare)</span><span style="color: #dc2626; font-weight: 600;">-{fmt(b.fica)}</span></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 6px; font-size: 17px; font-weight: 800;"><span style="color: #1F4B99;">Total Take-Home Pay</span><span style="color: #16a34a;">{fmt(b.net)}</span></div>
       </div>
+      <p style="font-size:13px;color:#64748b;margin-top:14px;">Estimate for a single filer using the {TAX_YEAR} federal standard deduction, with no 401(k) or other pre-tax deductions. Paid every two weeks, that is {fmt(biweeklyNet)} per paycheck.</p>
     </div>
 
-    <!-- CTA -->
+    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; margin-bottom: 32px;">
+      <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">{job.title} Pay in {st.name} vs. Nearby States</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:15px;">
+        <tr style="text-align:left;color:#64748b;"><th style="padding:8px 4px;">State</th><th style="padding:8px 4px;">Salary</th><th style="padding:8px 4px;">Take-Home</th></tr>
+        <tr style="background:#f8fafc;font-weight:700;"><td style="padding:8px 4px;">{st.name}</td><td style="padding:8px 4px;">{fmt(gross)}</td><td style="padding:8px 4px;">{fmt(b.net)}</td></tr>
+        {neighborRows.map(r => (
+          <tr style="border-top:1px solid #f1f5f9;"><td style="padding:8px 4px;"><a href={`/salary/${r.n.code}/${job.slug}/`} style="color:#1F4B99;">{r.n.name}</a></td><td style="padding:8px 4px;">{fmt(r.g)}</td><td style="padding:8px 4px;">{fmt(r.net)}</td></tr>
+        ))}
+        <tr style="border-top:1px solid #f1f5f9;color:#64748b;"><td style="padding:8px 4px;">US average</td><td style="padding:8px 4px;">{fmt(national)}</td><td style="padding:8px 4px;">–</td></tr>
+      </table>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; margin-bottom: 32px;">
+      <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Other Salaries in {st.name}</h2>
+      <ul style="list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:15px;">
+        {related.map(r => (
+          <li><a href={`/salary/${st.code}/${r.j.slug}/`} style="color:#1F4B99;font-weight:600;">{r.j.title}</a> <span style="color:#64748b;">· {fmt(r.g)}</span></li>
+        ))}
+      </ul>
+      <p style="font-size:14px;margin-top:14px;"><a href={`/salary/${st.code}/`} style="color:#1F4B99;">All {st.name} salaries and tax rates →</a></p>
+    </div>
+
+    <p style="font-size:13px;color:#64748b;margin-bottom:24px;">How we estimate: national average base pay for the role, adjusted by {st.name}'s overall wage level relative to the US average, then run through {TAX_YEAR} federal brackets, FICA and an approximate {st.name} state rate. Actual pay varies by employer, city and experience.</p>
+
     <div style="text-align: center; background: linear-gradient(135deg, #1F4B99, #153880); padding: 32px; border-radius: 20px; color: #ffffff;">
       <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Calculate your exact paycheck with deductions</h3>
       <p style="font-size: 15px; opacity: 0.9; max-width: 500px; margin: 0 auto 20px;">Customize filing status, 401k, health insurance, and HSA contributions.</p>
-      <a href="/salary-calculator" style="display: inline-block; background: #ffffff; color: #1F4B99; padding: 12px 28px; border-radius: 12px; font-weight: 700; text-decoration: none;">
-        Open Salary Calculator →
-      </a>
+      <a href="/salary-calculator" style="display: inline-block; background: #ffffff; color: #1F4B99; padding: 12px 28px; border-radius: 12px; font-weight: 700; text-decoration: none;">Open Salary Calculator →</a>
     </div>
   </div>
 </Base>
